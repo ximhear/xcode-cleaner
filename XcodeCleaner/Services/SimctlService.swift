@@ -60,14 +60,20 @@ enum SimctlParsing {
         guard let range = identifier.range(of: "SimRuntime.") else { return identifier }
         let parts = identifier[range.upperBound...].split(separator: "-")
         guard let platform = parts.first else { return identifier }
-        let version = parts.dropFirst().joined(separator: ".")
-        return version.isEmpty ? String(platform) : "\(platform) \(version)"
+        // `iOS-27-2-iPhone19-4`처럼 기기 전용 런타임은 숫자 뒤에 기기 이름이 붙는다.
+        let rest = parts.dropFirst()
+        let numeric = rest.prefix { $0.allSatisfy(\.isNumber) }
+        let device = rest.dropFirst(numeric.count).joined(separator: "-")
+        var name = String(platform)
+        if !numeric.isEmpty { name += " " + numeric.joined(separator: ".") }
+        if !device.isEmpty { name += " (\(device))" }
+        return name
     }
 
     /// `com.apple.platform.iphonesimulator` → `iOS`
     static func platformName(_ platformIdentifier: String?, fallback: String?) -> String {
         let suffix = platformIdentifier?.split(separator: ".").last.map(String.init) ?? ""
-        switch suffix {
+        return switch suffix {
         case "iphonesimulator": "iOS"
         case "watchsimulator": "watchOS"
         case "appletvsimulator": "tvOS"

@@ -76,6 +76,8 @@ struct SimctlParsingTests {
         #expect(SimctlParsing.runtimeDisplayName("com.apple.CoreSimulator.SimRuntime.iOS-27-2") == "iOS 27.2")
         #expect(SimctlParsing.runtimeDisplayName("com.apple.CoreSimulator.SimRuntime.xrOS-3-0") == "xrOS 3.0")
         #expect(SimctlParsing.runtimeDisplayName("weird") == "weird")
+        #expect(SimctlParsing.runtimeDisplayName("com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4")
+            == "iOS 27.2 (iPhone19-4)")
     }
 
     @Test func splitsDevicesByAvailability() throws {
