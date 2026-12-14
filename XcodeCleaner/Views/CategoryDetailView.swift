@@ -13,6 +13,7 @@ struct CategoryDetailView: View {
             Divider()
             content
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .searchable(text: $searchText, placement: .toolbar, prompt: "이름 검색")
         .navigationTitle(category.title)
     }
@@ -41,8 +42,10 @@ struct CategoryDetailView: View {
                     )
                 } else {
                     CleanupItemTable(items: filtered(result.items))
+                        .frame(minHeight: 0, maxHeight: .infinity)
                 }
             }
+            .frame(maxHeight: .infinity, alignment: .top)
         }
     }
 
